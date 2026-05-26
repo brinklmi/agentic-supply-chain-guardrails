@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-supply-chain-guardrails"
+version = "0.1.0"
+description = "Low-latency guardrail architecture for agentic supply chain optimization using NeMo Guardrails + cuOpt"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Michael Brinkley", email = "michael@scrollld.os"}
+]
+keywords = ["nvidia", "cuopt", "nemo-guardrails", "supply-chain", "agentic-ai", "guardrails"]
+
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.5.0",
+    "httpx>=0.25.0",
+    "numpy>=1.24.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "hypothesis>=6.90.0",
+]
+
+[project.scripts]
+guardrail-bench = "agentic_supply_chain_guardrails.cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
